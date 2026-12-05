@@ -589,6 +589,20 @@ body {
   color: var(--btn-queue-clear-hover-text);
 }
 
+.btn-queue-action--live {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  text-decoration: none;
+}
+
+.btn-queue-action--live:hover,
+.btn-queue-action--live:focus-visible {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
 .btn-queue-action--send {
   background: var(--color-accent);
   color: #ffffff;
@@ -603,6 +617,13 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
+  .btn-queue-action--live:hover,
+  .btn-queue-action--live:focus-visible {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+
   .btn-queue-action--send {
     background: #1d4ed8;
     border-color: #1d4ed8;
@@ -619,6 +640,23 @@ body {
 .btn-queue-action:disabled {
   opacity: 0.65;
   cursor: wait;
+}
+
+.send-live {
+  margin-bottom: 1rem;
+}
+
+.send-live[hidden] {
+  display: none !important;
+}
+
+.send-live__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.send-live__actions .btn-queue-action {
+  flex: 1 1 0;
 }
 
 .basket-name {

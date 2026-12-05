@@ -197,40 +197,74 @@ document.addEventListener('DOMContentLoaded', function () {
   driveFilterA.addEventListener('change', () => searchSongs());
   driveFilterB.addEventListener('change', () => searchSongs());
 
+  const sendLivePanel = document.getElementById('sendLivePanel');
+  const basketNameInput = document.getElementById('basketName');
+  const confirmSendBtn = document.getElementById('confirmSendBtn');
+  const cancelSendBtn = document.getElementById('cancelSendBtn');
+
+  function hideSendLive() {
+    if (sendLivePanel) sendLivePanel.hidden = true;
+  }
+
+  function openSendLive() {
+    if (queue.length === 0) {
+      window.alert('Your list is empty.');
+      return;
+    }
+    if (!sendLivePanel || !basketNameInput) return;
+    basketNameInput.value = readDisplayName();
+    sendLivePanel.hidden = false;
+    window.setTimeout(() => basketNameInput.focus(), 0);
+  }
+
+  function confirmSendLive() {
+    if (!confirmSendBtn || !basketNameInput) return;
+    confirmSendBtn.disabled = true;
+    submitBasket(basketNameInput.value, queue)
+      .then(() => {
+        hideSendLive();
+        showToast('List sent live.', 'success');
+      })
+      .catch((error) => {
+        showToast(error && error.message ? error.message : 'Could not send your list.', 'warning');
+      })
+      .finally(() => {
+        confirmSendBtn.disabled = false;
+      });
+  }
+
   document.querySelectorAll('[data-share]').forEach((el) => {
     el.addEventListener('click', () => {
       const method = el.getAttribute('data-share');
+      if (method === 'live') {
+        openSendLive();
+        return;
+      }
       if (method) shareQueue(method);
     });
   });
 
-  document.getElementById('clearQueueBtn').addEventListener('click', () => {
-    clearQueue();
-  });
-
-  const basketNameInput = document.getElementById('basketName');
-  const sendBasketBtn = document.getElementById('sendBasketBtn');
   if (basketNameInput) {
-    basketNameInput.value = readDisplayName();
     basketNameInput.addEventListener('input', () => {
       saveDisplayName(basketNameInput.value);
     });
-  }
-  if (sendBasketBtn) {
-    sendBasketBtn.addEventListener('click', () => {
-      sendBasketBtn.disabled = true;
-      submitBasket(basketNameInput ? basketNameInput.value : '', queue)
-        .then(() => {
-          showToast('List sent.', 'success');
-        })
-        .catch((error) => {
-          showToast(error && error.message ? error.message : 'Could not send your list.', 'warning');
-        })
-        .finally(() => {
-          sendBasketBtn.disabled = false;
-        });
+    basketNameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        confirmSendLive();
+      }
     });
   }
+  if (confirmSendBtn) {
+    confirmSendBtn.addEventListener('click', () => confirmSendLive());
+  }
+  if (cancelSendBtn) {
+    cancelSendBtn.addEventListener('click', () => hideSendLive());
+  }
+
+  document.getElementById('clearQueueBtn').addEventListener('click', () => {
+    clearQueue();
+  });
 
   const queueModalEl = document.getElementById('queueModal');
   const openQueueBtn = document.getElementById('openQueueModal');
@@ -242,6 +276,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (ae && queueModalEl.contains(ae) && typeof ae.blur === 'function') {
         ae.blur();
       }
+      hideSendLive();
     });
   }
 

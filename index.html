@@ -22,7 +22,7 @@
   <meta name="msapplication-TileColor" content="#0f172a">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to song list</a>
@@ -106,27 +106,36 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p class="queue-hint">Your list stays on this phone. Add your name and send it so it shows on the host page. Sending again replaces the list they already have. <a class="host-link" href="host.html">Host</a></p>
-          <div class="basket-name">
-            <label for="basketName">Your name</label>
-            <input class="form-control basket-name__input" id="basketName" type="text" maxlength="40" autocomplete="name" placeholder="How should the list be labelled?" enterkeyhint="done">
-          </div>
+          <p class="queue-hint">Your list stays on this phone. Share it by WhatsApp or email, or send it live. Sending live again replaces the list already sent.</p>
           <div class="queue-toolbar">
-            <button type="button" class="btn btn-queue-action btn-queue-action--send queue-toolbar__btn" id="sendBasketBtn">
-              <i class="fas fa-paper-plane" aria-hidden="true"></i> Send list
-            </button>
             <div class="dropdown queue-toolbar__btn">
               <button class="btn btn-queue-action btn-queue-action--share dropdown-toggle" type="button" id="shareDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Share your list">
                 <i class="fas fa-share-nodes" aria-hidden="true"></i> Share list
               </button>
               <ul class="dropdown-menu dropdown-menu-end w-100" aria-labelledby="shareDropdown">
+                <li><button type="button" class="dropdown-item" data-share="live"><i class="fas fa-tower-broadcast" aria-hidden="true"></i> Send live</button></li>
                 <li><button type="button" class="dropdown-item" data-share="whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</button></li>
                 <li><button type="button" class="dropdown-item" data-share="email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</button></li>
               </ul>
             </div>
+            <a class="btn btn-queue-action btn-queue-action--live queue-toolbar__btn" href="host.html">
+              <i class="fas fa-list-check" aria-hidden="true"></i> Live lists
+            </a>
             <button type="button" class="btn btn-queue-action btn-queue-action--clear queue-toolbar__btn" id="clearQueueBtn" aria-label="Clear entire song list">
               <i class="fas fa-trash-can" aria-hidden="true"></i> Clear list
             </button>
+          </div>
+          <div class="send-live" id="sendLivePanel" hidden>
+            <div class="basket-name">
+              <label for="basketName">Your name</label>
+              <input class="form-control basket-name__input" id="basketName" type="text" maxlength="40" autocomplete="name" placeholder="How should the list be labelled?" enterkeyhint="send">
+            </div>
+            <div class="send-live__actions">
+              <button type="button" class="btn btn-queue-action btn-queue-action--send" id="confirmSendBtn">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send live
+              </button>
+              <button type="button" class="btn btn-queue-action btn-queue-action--clear" id="cancelSendBtn">Cancel</button>
+            </div>
           </div>
           <div id="queueTable" class="queue-list"></div>
         </div>
@@ -136,10 +145,10 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="firebase-config.js?v=10"></script>
-  <script src="baskets.js?v=10"></script>
-  <script src="songs.js?v=10"></script>
-  <script src="app-logic.js?v=10"></script>
+  <script src="firebase-config.js?v=11"></script>
+  <script src="baskets.js?v=11"></script>
+  <script src="songs.js?v=11"></script>
+  <script src="app-logic.js?v=11"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 </body>
 </html>
