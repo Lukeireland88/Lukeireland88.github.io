@@ -208,6 +208,30 @@ document.addEventListener('DOMContentLoaded', function () {
     clearQueue();
   });
 
+  const basketNameInput = document.getElementById('basketName');
+  const sendBasketBtn = document.getElementById('sendBasketBtn');
+  if (basketNameInput) {
+    basketNameInput.value = readDisplayName();
+    basketNameInput.addEventListener('input', () => {
+      saveDisplayName(basketNameInput.value);
+    });
+  }
+  if (sendBasketBtn) {
+    sendBasketBtn.addEventListener('click', () => {
+      sendBasketBtn.disabled = true;
+      submitBasket(basketNameInput ? basketNameInput.value : '', queue)
+        .then(() => {
+          showToast('List sent.', 'success');
+        })
+        .catch((error) => {
+          showToast(error && error.message ? error.message : 'Could not send your list.', 'warning');
+        })
+        .finally(() => {
+          sendBasketBtn.disabled = false;
+        });
+    });
+  }
+
   const queueModalEl = document.getElementById('queueModal');
   const openQueueBtn = document.getElementById('openQueueModal');
 

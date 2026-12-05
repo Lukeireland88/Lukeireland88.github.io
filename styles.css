@@ -589,7 +589,160 @@ body {
   color: var(--btn-queue-clear-hover-text);
 }
 
-@media (max-width: 380px) {
+.btn-queue-action--send {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}
+
+.btn-queue-action--send:hover,
+.btn-queue-action--send:focus-visible {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-queue-action--send {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+
+  .btn-queue-action--send:hover,
+  .btn-queue-action--send:focus-visible {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+.btn-queue-action:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.basket-name {
+  margin-bottom: 0.75rem;
+}
+
+.basket-name label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.basket-name__input {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.basket-name__input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.basket-name__input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--focus-ring-accent);
+}
+
+.host-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.host-link:hover,
+.host-link:focus-visible {
+  text-decoration: underline;
+}
+
+.host-wrap {
+  padding-top: 1.25rem;
+}
+
+.host-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.host-summary {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.host-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.host-back {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.host-back:hover,
+.host-back:focus-visible {
+  text-decoration: underline;
+}
+
+.host-status {
+  margin: 0;
+  padding: 2rem 0.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.basket-group {
+  margin-bottom: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.basket-group__title {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.host-song-list {
+  max-height: none;
+  padding: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .host-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .host-toolbar__actions {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 520px) {
   .queue-toolbar {
     flex-direction: column;
   }
