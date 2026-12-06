@@ -603,6 +603,19 @@ body {
   color: #ffffff;
 }
 
+.btn-queue-action--danger {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.btn-queue-action--danger:hover,
+.btn-queue-action--danger:focus-visible {
+  background: #991b1b;
+  border-color: #991b1b;
+  color: #ffffff;
+}
+
 .btn-queue-action--send {
   background: var(--color-accent);
   color: #ffffff;
@@ -830,6 +843,69 @@ body {
 .btn-remove:focus-visible {
   outline: 2px solid var(--btn-remove-hover-text);
   outline-offset: 2px;
+}
+
+.site-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.site-dialog[hidden] {
+  display: none !important;
+}
+
+.site-dialog__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.site-dialog__panel {
+  position: relative;
+  width: min(100%, 26rem);
+  padding: 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--modal-shadow);
+}
+
+.site-dialog__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.site-dialog__message {
+  margin: 0 0 1.25rem;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.site-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.site-dialog__actions .btn-queue-action {
+  min-width: 6.5rem;
+}
+
+@media (max-width: 420px) {
+  .site-dialog__actions {
+    flex-direction: column-reverse;
+  }
+
+  .site-dialog__actions .btn-queue-action {
+    width: 100%;
+  }
 }
 
 .page-loading {

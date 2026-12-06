@@ -208,7 +208,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function openSendLive() {
     if (queue.length === 0) {
-      window.alert('Your list is empty.');
+      showSiteDialog({
+        title: 'Your list is empty',
+        message: 'Add a song before sending it live.',
+        confirmText: 'OK'
+      });
       return;
     }
     if (!sendLivePanel || !basketNameInput) return;
@@ -463,7 +467,11 @@ function shareQueue(method) {
   const list = stored.length ? stored : queue;
 
   if (list.length === 0) {
-    window.alert('Your list is empty.');
+    showSiteDialog({
+      title: 'Your list is empty',
+      message: 'Add a song before sharing your list.',
+      confirmText: 'OK'
+    });
     return;
   }
 

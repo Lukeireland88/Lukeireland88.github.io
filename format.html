@@ -81,6 +81,37 @@
         #downloadLink:hover {
             background-color: #059669;
         }
+
+        .notice {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        .notice[hidden] {
+            display: none !important;
+        }
+
+        .notice__panel {
+            width: min(100%, 24rem);
+            padding: 1.25rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+        }
+
+        .notice__panel p {
+            margin: 0 0 1rem;
+            color: #333;
+        }
+
+        .notice__panel button {
+            min-width: 5rem;
+        }
     </style>
 </head>
 <body>
@@ -94,13 +125,31 @@
     <!-- Download Link -->
     <a id="downloadLink" style="display:none;">Download Reformatted File</a>
 
+    <div class="notice" id="notice" hidden>
+        <div class="notice__panel" role="dialog" aria-modal="true" aria-labelledby="noticeMessage">
+            <p id="noticeMessage"></p>
+            <button type="button" id="noticeOk">OK</button>
+        </div>
+    </div>
+
     <script>
+        function showNotice(message) {
+            const notice = document.getElementById('notice');
+            document.getElementById('noticeMessage').textContent = message;
+            notice.hidden = false;
+            document.getElementById('noticeOk').focus();
+        }
+
+        document.getElementById('noticeOk').addEventListener('click', () => {
+            document.getElementById('notice').hidden = true;
+        });
+
         function processFile() {
             const fileInput = document.getElementById('fileInput');
             const file = fileInput.files[0];
 
             if (!file) {
-                alert('Please upload a file first!');
+                showNotice('Please upload a file first.');
                 return;
             }
 
@@ -123,7 +172,7 @@
                 });
 
                 if (formattedLines.length === 0) {
-                    alert('No valid lines found in the file.');
+                    showNotice('No valid lines found in the file.');
                     return;
                 }
 

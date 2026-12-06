@@ -119,7 +119,11 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       await removeSongFromBasket(deviceId, index, songNumber);
     } catch (error) {
-      window.alert(error && error.message ? error.message : 'Could not remove that song.');
+      showSiteDialog({
+        title: 'Could not remove that song',
+        message: error && error.message ? error.message : 'Try again.',
+        confirmText: 'OK'
+      });
       btn.disabled = false;
     } finally {
       removing = false;
@@ -127,13 +131,24 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   resetBtn.addEventListener('click', async () => {
-    if (!window.confirm('Clear every list for this karaoke night?')) return;
+    const confirmed = await showSiteDialog({
+      title: 'Reset night?',
+      message: 'This clears every list for this karaoke night.',
+      confirmText: 'Reset night',
+      cancelText: 'Cancel',
+      danger: true
+    });
+    if (!confirmed) return;
 
     resetBtn.disabled = true;
     try {
       await resetNight();
     } catch (error) {
-      window.alert(error && error.message ? error.message : 'Could not reset the night.');
+      showSiteDialog({
+        title: 'Could not reset the night',
+        message: error && error.message ? error.message : 'Try again.',
+        confirmText: 'OK'
+      });
     } finally {
       resetBtn.disabled = false;
     }
