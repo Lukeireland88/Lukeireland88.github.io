@@ -1,6 +1,10 @@
 /**
- * Network-first caching: after deploy, clients pick up new HTML/CSS/JS on refresh
- * without needing a hard cache clear. Offline: falls back to last good copy in Cache Storage.
+ * Versioned files (anything with ?v=, including the song list) are served from
+ * cache as soon as they have been loaded once. The ?v= value changes on deploy,
+ * so a new version is a new URL and is fetched again.
+ *
+ * Pages wait briefly for the network, then fall back to the last cached copy
+ * so a slow connection does not leave the loading spinner up for several seconds.
  *
  * After each deploy that changes HTML/CSS/JS, bump CACHE_NAME and the ?v= on
  * asset URLs in index.html so clients drop old cached copies quickly.
@@ -56,25 +60,46 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(networkFirstWithOfflineFallback(event.request));
+  if (url.searchParams.has('v')) {
+    event.respondWith(cacheFirst(event.request));
+    return;
+  }
+
+  event.respondWith(networkFirstWithTimeout(event.request, 1000));
 });
 
-async function networkFirstWithOfflineFallback(request) {
-  try {
-    const networkResponse = await fetch(request, {
-      cache: 'no-cache',
-      credentials: 'same-origin'
-    });
+function storeIfCacheable(request, response) {
+  if (!response || !response.ok || response.type !== 'basic') return response;
+  const copy = response.clone();
+  caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+  return response;
+}
 
-    if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
-      const copy = networkResponse.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-    }
+async function cacheFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  if (cached) return cached;
 
-    return networkResponse;
-  } catch {
-    const cached = await caches.match(request);
-    if (cached) return cached;
+  const response = await fetch(request);
+  return storeIfCacheable(request, response);
+}
+
+async function networkFirstWithTimeout(request, timeoutMs) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  const network = fetch(request)
+    .then((response) => storeIfCacheable(request, response))
+    .catch(() => null);
+
+  if (!cached) {
+    const response = await network;
+    if (response) return response;
     return new Response('', { status: 503, statusText: 'Offline' });
   }
+
+  const timeout = new Promise((resolve) => {
+    setTimeout(() => resolve(null), timeoutMs);
+  });
+  const raced = await Promise.race([network, timeout]);
+  return raced || cached;
 }
