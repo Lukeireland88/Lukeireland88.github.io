@@ -262,6 +262,23 @@ document.addEventListener('DOMContentLoaded', function () {
     cancelSendBtn.addEventListener('click', () => hideSendLive());
   }
 
+  const liveListsLink = document.getElementById('liveListsLink');
+  if (liveListsLink) {
+    liveListsLink.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      const loading = document.getElementById('pageLoading');
+      if (loading) {
+        const text = loading.querySelector('.page-loading__text');
+        if (text) text.textContent = 'Loading lists…';
+        loading.hidden = false;
+      }
+      window.location.href = liveListsLink.href;
+    });
+  }
+
   document.getElementById('clearQueueBtn').addEventListener('click', () => {
     clearQueue();
   });
@@ -300,6 +317,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   searchSongs();
+
+  const pageLoading = document.getElementById('pageLoading');
+  if (pageLoading) pageLoading.hidden = true;
 
   window.addEventListener('scroll', loadMoreSongs, { passive: true });
 });

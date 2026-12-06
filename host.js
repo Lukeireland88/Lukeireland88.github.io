@@ -2,9 +2,35 @@ document.addEventListener('DOMContentLoaded', function () {
   const listEl = document.getElementById('hostBaskets');
   const summaryEl = document.getElementById('hostSummary');
   const resetBtn = document.getElementById('resetNightBtn');
+  const backLink = document.getElementById('backToSongbook');
   let removing = false;
 
+  function hidePageLoading() {
+    const loading = document.getElementById('pageLoading');
+    if (loading) loading.hidden = true;
+  }
+
+  function showPageLoading(message) {
+    const loading = document.getElementById('pageLoading');
+    if (!loading) return;
+    const text = loading.querySelector('.page-loading__text');
+    if (text && message) text.textContent = message;
+    loading.hidden = false;
+  }
+
+  if (backLink) {
+    backLink.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      showPageLoading('Loading songbook…');
+      window.location.href = backLink.href;
+    });
+  }
+
   function setStatus(message) {
+    hidePageLoading();
     summaryEl.textContent = '';
     listEl.replaceChildren();
     const status = document.createElement('p');
@@ -14,6 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderBaskets(baskets) {
+    hidePageLoading();
     const songCount = baskets.reduce((total, basket) => total + basket.songs.length, 0);
     const peopleLabel = baskets.length === 1 ? 'person' : 'people';
     const songLabel = songCount === 1 ? 'song' : 'songs';
