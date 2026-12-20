@@ -198,4 +198,18 @@ document.addEventListener('DOMContentLoaded', function () {
     setStatus(error && error.message ? error.message : 'Could not load the lists.');
     resetBtn.disabled = true;
   }
+
+  const backToTop = document.getElementById('backToTop');
+  function updateBackToTop() {
+    if (!backToTop) return;
+    backToTop.hidden = window.scrollY < 320;
+  }
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+  updateBackToTop();
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
 });

@@ -20,7 +20,7 @@
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#7c3aed">
   <meta name="msapplication-TileColor" content="#07061a">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to song list</a>
@@ -153,6 +153,10 @@
     </button>
   </nav>
 
+  <button type="button" class="back-to-top" id="backToTop" hidden aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
   <div id="toast" class="toast" role="status" aria-live="polite">
     <i class="fas fa-check-circle" aria-hidden="true"></i>
     <span id="toast-message">Song added to your list.</span>
@@ -171,6 +175,6 @@
   <script src="baskets.js?v=14"></script>
   <script src="dialogs.js?v=14"></script>
   <script src="songs.js?v=14"></script>
-  <script src="app-logic.js?v=22"></script>
+  <script src="app-logic.js?v=23"></script>
 </body>
 </html>

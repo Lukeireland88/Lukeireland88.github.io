@@ -115,6 +115,7 @@ document.addEventListener('DOMContentLoaded', function () {
     closeMenus();
     hideSendLive();
     window.scrollTo(0, 0);
+    updateBackToTop();
     const nextHash = showList ? '#list' : '#browse';
     if (location.hash !== nextHash) {
       history.replaceState(null, '', nextHash);
@@ -465,11 +466,18 @@ document.addEventListener('DOMContentLoaded', function () {
   updateToolbarStuck();
   window.addEventListener('scroll', () => {
     updateToolbarStuck();
+    updateBackToTop();
     loadMoreSongs();
   }, { passive: true });
   window.addEventListener('hashchange', () => {
     setView(location.hash === '#list' ? 'list' : 'browse');
   });
+
+  const backToTop = document.getElementById('backToTop');
+  if (backToTop) {
+    backToTop.addEventListener('click', scrollPageToTop);
+  }
+  updateBackToTop();
 });
 
 if ('serviceWorker' in navigator) {
@@ -661,4 +669,15 @@ function shareQueue(method) {
     const emailLink = `mailto:?subject=${encodeURIComponent('My karaoke list')}&body=${encodeURIComponent('My karaoke list:\n' + queueText)}`;
     window.location.href = emailLink;
   }
+}
+
+function updateBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+  btn.hidden = window.scrollY < 320;
+}
+
+function scrollPageToTop() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 }
