@@ -288,6 +288,19 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
+    if (filteredSongs.length === 0) {
+      currentIndex = 0;
+      loadingIndicator.hidden = true;
+      const empty = document.createElement('div');
+      empty.className = 'empty-libraries';
+      empty.textContent = raw
+        ? 'No songs match “' + raw + '”. Try another title, artist, or library.'
+        : 'No songs to show.';
+      songTable.appendChild(empty);
+      setSongTableBusy(false);
+      return;
+    }
+
     currentIndex = 0;
     renderBatch(currentIndex, currentIndex + batchSize);
     currentIndex += batchSize;
@@ -433,7 +446,20 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  document.getElementById('clearQueueBtn').addEventListener('click', () => {
+  document.getElementById('clearQueueBtn').addEventListener('click', async () => {
+    if (queue.length === 0) {
+      showToast('Your list is already empty.', 'warning');
+      return;
+    }
+    const confirmed = await showSiteDialog({
+      title: 'Clear your list?',
+      message: 'This removes every song from My list.',
+      confirmText: 'Clear',
+      cancelText: 'Cancel',
+      danger: true
+    });
+    if (!confirmed) return;
+    hideSendLive();
     clearQueue();
   });
 

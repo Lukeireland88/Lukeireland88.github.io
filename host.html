@@ -25,10 +25,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <script src="theme.js?v=25"></script>
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body class="host-page">
-  <a class="skip-link" href="#host-baskets">Skip to lists</a>
+  <a class="skip-link" href="#hostLock">Skip to PIN</a>
 
   <div class="app-shell">
     <header class="app-header">
@@ -44,7 +44,21 @@
       </button>
     </header>
 
-    <main id="host-baskets" class="main-wrap host-wrap">
+    <main id="hostLock" class="main-wrap host-wrap">
+      <form class="host-lock" id="hostLockForm">
+        <h2 class="section-heading section-heading--lg">Host PIN</h2>
+        <p class="queue-hint">Enter the PIN to see tonight’s lists, remove songs, or reset the night.</p>
+        <div class="basket-name">
+          <label for="hostPinInput">PIN</label>
+          <input class="basket-name__input" id="hostPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" enterkeyhint="go">
+        </div>
+        <p class="host-lock__error" id="hostLockError" hidden>That PIN is not right. Try again.</p>
+        <button type="submit" class="btn-queue-action btn-queue-action--send">Unlock</button>
+        <a class="btn-queue-action btn-queue-action--live" href="index.html">Back to songbook</a>
+      </form>
+    </main>
+
+    <main id="host-baskets" class="main-wrap host-wrap" hidden>
       <div class="host-toolbar">
         <p class="host-summary" id="hostSummary" aria-live="polite"></p>
         <div class="host-toolbar__actions">
@@ -64,7 +78,7 @@
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <div class="page-loading" id="pageLoading" role="status" aria-live="polite">
+  <div class="page-loading" id="pageLoading" role="status" aria-live="polite" hidden>
     <div class="page-loading__card">
       <span class="page-loading__spinner" aria-hidden="true"></span>
       <p class="page-loading__text">Loading lists…</p>
@@ -74,8 +88,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js?v=14"></script>
+  <script src="host-config.js?v=27"></script>
   <script src="baskets.js?v=14"></script>
   <script src="dialogs.js?v=14"></script>
-  <script src="host.js?v=23"></script>
+  <script src="host.js?v=24"></script>
 </body>
 </html>

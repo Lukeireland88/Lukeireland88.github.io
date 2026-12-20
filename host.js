@@ -19,12 +19,56 @@ function parseSongName(raw) {
   return { title: cleaned, artist: '' };
 }
 
+const HOST_UNLOCK_KEY = 'karaokeHostUnlocked';
+
+function readHostPin() {
+  return String(window.HOST_PIN || '').trim();
+}
+
+function isHostUnlocked() {
+  try {
+    return sessionStorage.getItem(HOST_UNLOCK_KEY) === '1';
+  } catch (_) {
+    return false;
+  }
+}
+
+function setHostUnlocked() {
+  try {
+    sessionStorage.setItem(HOST_UNLOCK_KEY, '1');
+  } catch (_) {
+    /* private mode */
+  }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+  const lockView = document.getElementById('hostLock');
+  const lockForm = document.getElementById('hostLockForm');
+  const pinInput = document.getElementById('hostPinInput');
+  const lockError = document.getElementById('hostLockError');
+  const hostView = document.getElementById('host-baskets');
   const listEl = document.getElementById('hostBaskets');
   const summaryEl = document.getElementById('hostSummary');
   const resetBtn = document.getElementById('resetNightBtn');
   const backLink = document.getElementById('backToSongbook');
   let removing = false;
+  let hostStarted = false;
+
+  function showHostLock() {
+    if (lockView) lockView.hidden = false;
+    if (hostView) hostView.hidden = true;
+    const loading = document.getElementById('pageLoading');
+    if (loading) loading.hidden = true;
+    if (pinInput) {
+      pinInput.value = '';
+      window.setTimeout(() => pinInput.focus(), 0);
+    }
+  }
+
+  function showHostApp() {
+    if (lockView) lockView.hidden = true;
+    if (hostView) hostView.hidden = false;
+  }
 
   function hidePageLoading() {
     const loading = document.getElementById('pageLoading');
@@ -185,18 +229,48 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  try {
-    listenToBaskets(renderBaskets, (error) => {
-      const code = error && error.code ? String(error.code) : '';
-      if (code.indexOf('permission-denied') !== -1) {
-        setStatus('Firestore blocked this page. Publish the rules in firestore.rules, then refresh.');
+  function startHost() {
+    if (hostStarted) return;
+    hostStarted = true;
+    showHostApp();
+    showPageLoading('Loading lists…');
+    try {
+      listenToBaskets(renderBaskets, (error) => {
+        const code = error && error.code ? String(error.code) : '';
+        if (code.indexOf('permission-denied') !== -1) {
+          setStatus('Firestore blocked this page. Publish the rules in firestore.rules, then refresh.');
+          return;
+        }
+        setStatus('Could not load the lists. Check your connection and refresh.');
+      });
+    } catch (error) {
+      setStatus(error && error.message ? error.message : 'Could not load the lists.');
+      resetBtn.disabled = true;
+    }
+  }
+
+  if (lockForm) {
+    lockForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const entered = pinInput ? pinInput.value.trim() : '';
+      if (entered && entered === readHostPin()) {
+        if (lockError) lockError.hidden = true;
+        setHostUnlocked();
+        startHost();
         return;
       }
-      setStatus('Could not load the lists. Check your connection and refresh.');
+      if (lockError) lockError.hidden = false;
+      if (pinInput) {
+        pinInput.value = '';
+        pinInput.focus();
+      }
     });
-  } catch (error) {
-    setStatus(error && error.message ? error.message : 'Could not load the lists.');
-    resetBtn.disabled = true;
+  }
+
+  if (isHostUnlocked()) {
+    startHost();
+  } else {
+    showHostLock();
   }
 
   const backToTop = document.getElementById('backToTop');
