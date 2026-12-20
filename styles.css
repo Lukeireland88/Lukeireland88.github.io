@@ -100,7 +100,49 @@ input {
 }
 
 .app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 0.35rem 0.15rem 1rem;
+}
+
+.desktop-nav {
+  display: none;
+}
+
+.desktop-nav__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.desktop-nav__btn.is-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.95), rgba(109, 40, 217, 0.95));
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28);
+}
+
+.desktop-nav__badge {
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #08202a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.15rem;
 }
 
 .app-brand {
@@ -240,14 +282,6 @@ input {
   color: var(--color-text-muted);
 }
 
-.chip-btn--sort {
-  flex-shrink: 0;
-  min-width: 58px;
-  justify-content: center;
-  letter-spacing: 0.02em;
-}
-
-.chip-btn[aria-pressed="true"],
 .chip-btn[aria-expanded="true"] {
   border-color: var(--color-border-strong);
   background: rgba(139, 92, 246, 0.22);
@@ -596,15 +630,15 @@ input {
 
 .tab-bar {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 0;
   z-index: 40;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.4rem;
-  width: min(100%, var(--app-max));
-  padding: 0.55rem 0.85rem calc(0.55rem + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
+  width: 100%;
+  padding: 0.55rem max(0.85rem, calc((100% - var(--app-max)) / 2 + 0.85rem)) calc(0.55rem + env(safe-area-inset-bottom));
   background: rgba(10, 8, 28, 0.82);
   border-top: 1px solid var(--color-border);
   backdrop-filter: blur(20px);
@@ -852,6 +886,88 @@ input {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --app-max: 1040px;
+  }
+
+  .app-shell {
+    padding: 1.5rem 1.75rem 2.25rem;
+  }
+
+  .app-brand__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+
+  .app-brand__title {
+    font-size: 1.7rem;
+  }
+
+  .app-brand__tagline {
+    font-size: 0.95rem;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .search-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .filter-row {
+    margin-top: 0;
+    flex: 0 0 auto;
+  }
+
+  .song-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .empty-libraries,
+  .song-grid .loading {
+    grid-column: 1 / -1;
+  }
+
+  .song-card,
+  .queue-card {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .song-title,
+  .queue-title {
+    font-size: 1.02rem;
+  }
+
+  .tab-bar {
+    display: none;
+  }
+
+  .toast {
+    bottom: 1.5rem;
+  }
+
+  .host-toolbar__actions .btn-queue-action {
+    min-width: 10.5rem;
+  }
 }
 
 @media (max-width: 520px) {

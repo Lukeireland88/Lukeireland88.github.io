@@ -1,7 +1,6 @@
 // Cached merged pools: keys "A", "B", "AB" (sorted by song number)
 const poolCache = {};
 let queue = [];
-let sortMode = 'number';
 
 /** Lowercase, drop spaces & punctuation so "simplyred" matches "Simply Red - ….mp3" */
 function normalizeForSearch(s) {
@@ -29,11 +28,6 @@ function parseSongName(raw) {
   return { title: cleaned, artist: '' };
 }
 
-function songSortKey(song) {
-  const parsed = parseSongName(song.name);
-  return (parsed.artist + ' ' + parsed.title).trim().toLowerCase();
-}
-
 function fillSongCopy(container, rawName) {
   const parsed = parseSongName(rawName);
   const title = document.createElement('div');
@@ -59,11 +53,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const libraryMenu = document.getElementById('libraryMenu');
   const shareDropdown = document.getElementById('shareDropdown');
   const shareMenu = document.getElementById('shareMenu');
-  const sortToggle = document.getElementById('sortToggle');
   const browseView = document.getElementById('browseView');
   const listView = document.getElementById('listView');
   const tabBrowse = document.getElementById('tabBrowse');
   const tabList = document.getElementById('tabList');
+  const deskBrowse = document.getElementById('deskBrowse');
+  const deskList = document.getElementById('deskList');
   const headerTagline = document.getElementById('headerTagline');
   const batchSize = 1000;
   let currentIndex = 0;
@@ -102,6 +97,12 @@ document.addEventListener('DOMContentLoaded', function () {
     tabList.classList.toggle('is-active', showList);
     tabBrowse.toggleAttribute('aria-current', !showList);
     tabList.toggleAttribute('aria-current', showList);
+    if (deskBrowse && deskList) {
+      deskBrowse.classList.toggle('is-active', !showList);
+      deskList.classList.toggle('is-active', showList);
+      deskBrowse.toggleAttribute('aria-current', !showList);
+      deskList.toggleAttribute('aria-current', showList);
+    }
     if (headerTagline) {
       headerTagline.textContent = 'Find your next song.';
     }
@@ -280,12 +281,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    if (sortMode === 'alpha') {
-      filteredSongs.sort((a, b) =>
-        songSortKey(a).localeCompare(songSortKey(b), undefined, { sensitivity: 'base' })
-      );
-    }
-
     currentIndex = 0;
     renderBatch(currentIndex, currentIndex + batchSize);
     currentIndex += batchSize;
@@ -337,19 +332,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (event.key === 'Escape') closeMenus();
   });
 
-  if (sortToggle) {
-    sortToggle.addEventListener('click', () => {
-      sortMode = sortMode === 'alpha' ? 'number' : 'alpha';
-      const alpha = sortMode === 'alpha';
-      sortToggle.setAttribute('aria-pressed', alpha ? 'true' : 'false');
-      sortToggle.setAttribute('aria-label', alpha ? 'Sort songs by number' : 'Sort songs A to Z');
-      sortToggle.textContent = alpha ? '123' : 'A–Z';
-      searchSongs();
-    });
-  }
-
   tabBrowse.addEventListener('click', () => setView('browse'));
   tabList.addEventListener('click', () => setView('list'));
+  if (deskBrowse) deskBrowse.addEventListener('click', () => setView('browse'));
+  if (deskList) deskList.addEventListener('click', () => setView('list'));
 
   const sendLivePanel = document.getElementById('sendLivePanel');
   const basketNameInput = document.getElementById('basketName');
@@ -537,15 +523,17 @@ function showToast(message, type = 'success') {
 }
 
 function updateListBadge() {
-  const badge = document.getElementById('listBadge');
-  if (!badge) return;
-  if (queue.length === 0) {
-    badge.hidden = true;
-    badge.textContent = '0';
-    return;
-  }
-  badge.hidden = false;
-  badge.textContent = String(queue.length);
+  ['listBadge', 'listBadgeDesk'].forEach((id) => {
+    const badge = document.getElementById(id);
+    if (!badge) return;
+    if (queue.length === 0) {
+      badge.hidden = true;
+      badge.textContent = '0';
+      return;
+    }
+    badge.hidden = false;
+    badge.textContent = String(queue.length);
+  });
 }
 
 function renderQueue() {
