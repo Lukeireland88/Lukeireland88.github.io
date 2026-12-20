@@ -74,6 +74,45 @@ input {
   font: inherit;
 }
 
+button,
+.btn-queue-action,
+.chip-btn,
+.tab-bar__btn,
+.desktop-nav__btn,
+.back-to-top,
+.menu-panel__action {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease,
+    opacity 0.16s ease;
+}
+
+button:active,
+.btn-queue-action:active,
+.chip-btn:active,
+.tab-bar__btn:active,
+.desktop-nav__btn:active,
+.back-to-top:active,
+.menu-panel__action:active {
+  transform: scale(0.94);
+}
+
+button:focus:not(:focus-visible),
+.btn-queue-action:focus:not(:focus-visible),
+.chip-btn:focus:not(:focus-visible),
+.tab-bar__btn:focus:not(:focus-visible),
+.desktop-nav__btn:focus:not(:focus-visible),
+.back-to-top:focus:not(:focus-visible),
+.menu-panel__action:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -289,6 +328,11 @@ input {
   background: rgba(139, 92, 246, 0.22);
 }
 
+.chip-btn:active {
+  background: rgba(139, 92, 246, 0.28);
+  border-color: var(--color-border-strong);
+}
+
 .chip-btn:focus-visible,
 .tab-bar__btn:focus-visible,
 .btn-add:focus-visible,
@@ -450,8 +494,18 @@ input {
   color: var(--color-accent);
 }
 
-.btn-add:hover {
+.btn-add:hover,
+.btn-add:active {
   background: var(--color-accent-soft);
+}
+
+.btn-add:active {
+  box-shadow: 0 0 0 6px rgba(103, 232, 249, 0.14);
+}
+
+.btn-add.is-added:active {
+  background: rgba(52, 211, 153, 0.2);
+  box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.14);
 }
 
 .btn-add.is-added {
@@ -476,7 +530,8 @@ input {
   color: var(--color-text-muted);
 }
 
-.btn-remove:hover {
+.btn-remove:hover,
+.btn-remove:active {
   background: rgba(251, 113, 133, 0.14);
   border-color: rgba(251, 113, 133, 0.4);
   color: var(--color-danger);
@@ -544,7 +599,9 @@ input {
 }
 
 .btn-queue-action--share:hover,
-.btn-queue-action--send:hover {
+.btn-queue-action--send:hover,
+.btn-queue-action--share:active,
+.btn-queue-action--send:active {
   filter: brightness(1.08);
 }
 
@@ -668,10 +725,20 @@ input {
   font-size: 1.05rem;
 }
 
+.tab-bar__btn:active {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
 .tab-bar__btn.is-active {
   color: #fff;
   background: linear-gradient(180deg, rgba(139, 92, 246, 0.95), rgba(109, 40, 217, 0.95));
   box-shadow: 0 10px 24px rgba(109, 40, 217, 0.35);
+}
+
+.tab-bar__btn.is-active:active {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.28);
 }
 
 .tab-bar__badge {

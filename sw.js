@@ -9,13 +9,13 @@
  * After each deploy that changes HTML/CSS/JS, bump CACHE_NAME and the ?v= on
  * asset URLs in index.html so clients drop old cached copies quickly.
  */
-const CACHE_NAME = 'karaoke-songbook-v23';
+const CACHE_NAME = 'karaoke-songbook-v24';
 
 const urlsToCache = [
   './',
   './index.html',
   './host.html',
-  './styles.css?v=23',
+  './styles.css?v=24',
   './app-logic.js?v=23',
   './baskets.js?v=14',
   './dialogs.js?v=14',
