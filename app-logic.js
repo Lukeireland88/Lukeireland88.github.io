@@ -461,7 +461,16 @@ document.addEventListener('DOMContentLoaded', function () {
   const pageLoading = document.getElementById('pageLoading');
   if (pageLoading) pageLoading.hidden = true;
 
-  window.addEventListener('scroll', loadMoreSongs, { passive: true });
+  const toolbar = document.querySelector('.toolbar');
+  function updateToolbarStuck() {
+    if (!toolbar) return;
+    toolbar.classList.toggle('is-stuck', window.scrollY > 8 && !browseView.hidden);
+  }
+  updateToolbarStuck();
+  window.addEventListener('scroll', () => {
+    updateToolbarStuck();
+    loadMoreSongs();
+  }, { passive: true });
   window.addEventListener('hashchange', () => {
     setView(location.hash === '#list' ? 'list' : 'browse');
   });
