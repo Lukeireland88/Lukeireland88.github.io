@@ -2,14 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Browse and search songs from our karaoke machine.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f172a">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e14">
+  <meta name="theme-color" content="#07061a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Karaoke">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Karaoke Songbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,129 +17,124 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#0f172a">
-  <meta name="msapplication-TileColor" content="#0f172a">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#7c3aed">
+  <meta name="msapplication-TileColor" content="#07061a">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to song list</a>
 
-  <header class="app-header">
-    <div class="app-header__inner">
+  <div class="app-shell">
+    <header class="app-header">
       <div class="app-brand">
         <span class="app-brand__icon" aria-hidden="true"><i class="fas fa-microphone-lines"></i></span>
         <div class="app-brand__text">
           <h1 class="app-brand__title">Karaoke Songbook</h1>
-          <p class="app-brand__tagline">Search by title or tap a letter—then use the number on the machine.</p>
+          <p class="app-brand__tagline" id="headerTagline">Find your next song.</p>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="toolbar sticky-search">
-    <div class="toolbar__inner">
-      <div class="search-bar">
-        <div class="search-bar__scroll">
-          <div class="search-bar__field">
-            <label class="visually-hidden" for="searchInput">Search songs</label>
-            <input class="form-control search-input" id="searchInput" type="search" placeholder="Search by song name…" autocomplete="off" enterkeyhint="search" aria-label="Search for a song">
-          </div>
-          <button type="button" class="btn btn-primary btn-icon" id="searchBtn" aria-label="Search">
-            <i class="fas fa-search" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="btn btn-primary btn-icon" id="openQueueModal" aria-label="Open your song list" aria-haspopup="dialog">
-            <i class="fas fa-list" aria-hidden="true"></i>
-          </button>
+    <section class="app-view" id="browseView" aria-labelledby="browseHeading">
+      <div class="toolbar">
+        <div class="search-bar">
+          <label class="visually-hidden" for="searchInput">Search songs</label>
+          <span class="search-bar__icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+          <input class="search-input" id="searchInput" type="search" placeholder="Search songs or artists" autocomplete="off" enterkeyhint="search" aria-label="Search songs or artists">
         </div>
-        <div class="dropdown library-dropdown-wrap">
-        <button
-          type="button"
-          class="btn btn-outline-light btn-icon dropdown-toggle btn-library"
-          id="libraryMenuBtn"
-          data-bs-toggle="dropdown"
-          data-bs-auto-close="false"
-          aria-expanded="false"
-          aria-haspopup="true"
-          aria-controls="libraryMenu"
-          aria-label="Choose libraries"
-        >
-          <i class="fas fa-database" aria-hidden="true"></i>
-          <span class="btn-library__summary" id="libraryMenuSummary">Memory card</span>
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end library-dropdown" id="libraryMenu" role="menu">
-          <li role="none">
-            <label class="library-dropdown__row">
-              <input type="checkbox" class="form-check-input" id="driveFilterA" checked />
-              <span>Memory card</span>
-            </label>
-          </li>
-          <li role="none">
-            <label class="library-dropdown__row">
-              <input type="checkbox" class="form-check-input" id="driveFilterB" />
-              <span>Main database</span>
-            </label>
-          </li>
-        </ul>
+        <div class="filter-row">
+          <div class="menu-wrap" id="libraryMenuWrap">
+            <button
+              type="button"
+              class="chip-btn"
+              id="libraryMenuBtn"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="libraryMenu"
+            >
+              <i class="fas fa-database" aria-hidden="true"></i>
+              <span id="libraryMenuSummary">Memory card</span>
+              <i class="fas fa-chevron-down chip-btn__caret" aria-hidden="true"></i>
+            </button>
+            <div class="menu-panel" id="libraryMenu" hidden>
+              <label class="menu-panel__row">
+                <input type="checkbox" id="driveFilterA" checked />
+                <span>Memory card</span>
+              </label>
+              <label class="menu-panel__row">
+                <input type="checkbox" id="driveFilterB" />
+                <span>Main database</span>
+              </label>
+            </div>
+          </div>
+          <button type="button" class="chip-btn chip-btn--sort" id="sortToggle" aria-pressed="false" aria-label="Sort songs A to Z">
+            A–Z
+          </button>
         </div>
       </div>
-    </div>
+
+      <main id="main-content" class="main-wrap">
+        <h2 class="section-heading" id="browseHeading">Songs</h2>
+        <div class="song-grid" id="songTable" aria-live="polite" aria-busy="false"></div>
+        <div class="loading" id="loading" hidden>Loading more songs…</div>
+      </main>
+    </section>
+
+    <section class="app-view" id="listView" hidden aria-labelledby="listHeading">
+      <main class="main-wrap list-wrap">
+        <h2 class="section-heading section-heading--lg" id="listHeading">My list</h2>
+        <p class="queue-hint">Enter the song number on the karaoke machine.</p>
+        <div class="queue-toolbar">
+          <div class="menu-wrap queue-toolbar__btn" id="shareMenuWrap">
+            <button class="btn-queue-action btn-queue-action--share" type="button" id="shareDropdown" aria-expanded="false" aria-haspopup="true" aria-controls="shareMenu">
+              <i class="fas fa-share-nodes" aria-hidden="true"></i> Share
+            </button>
+            <div class="menu-panel menu-panel--end" id="shareMenu" hidden>
+              <button type="button" class="menu-panel__action" data-share="live"><i class="fas fa-tower-broadcast" aria-hidden="true"></i> Send live</button>
+              <button type="button" class="menu-panel__action" data-share="whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+              <button type="button" class="menu-panel__action" data-share="email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</button>
+            </div>
+          </div>
+          <a class="btn-queue-action btn-queue-action--live queue-toolbar__btn" id="liveListsLink" href="host.html">
+            <i class="fas fa-list-check" aria-hidden="true"></i> Live lists
+          </a>
+          <button type="button" class="btn-queue-action btn-queue-action--clear queue-toolbar__btn" id="clearQueueBtn" aria-label="Clear entire song list">
+            <i class="fas fa-trash-can" aria-hidden="true"></i> Clear
+          </button>
+        </div>
+        <div class="send-live" id="sendLivePanel" hidden>
+          <div class="basket-name">
+            <label for="basketName">Your name</label>
+            <input class="basket-name__input" id="basketName" type="text" maxlength="40" autocomplete="name" placeholder="How should the list be labelled?" enterkeyhint="send">
+          </div>
+          <div class="send-live__actions">
+            <button type="button" class="btn-queue-action btn-queue-action--send" id="confirmSendBtn">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i> Send live
+            </button>
+            <button type="button" class="btn-queue-action btn-queue-action--clear" id="cancelSendBtn">Cancel</button>
+          </div>
+        </div>
+        <div id="queueTable" class="queue-list"></div>
+      </main>
+    </section>
   </div>
 
-  <main id="main-content" class="main-wrap">
-    <div class="song-grid" id="songTable" aria-live="polite" aria-busy="false"></div>
-    <div class="loading" id="loading" hidden>Loading more songs…</div>
-  </main>
+  <nav class="tab-bar" aria-label="Songbook">
+    <button type="button" class="tab-bar__btn is-active" id="tabBrowse" aria-current="page">
+      <i class="fas fa-list" aria-hidden="true"></i>
+      <span>Browse</span>
+    </button>
+    <button type="button" class="tab-bar__btn" id="tabList">
+      <i class="far fa-star" aria-hidden="true"></i>
+      <span>My list</span>
+      <span class="tab-bar__badge" id="listBadge" hidden>0</span>
+    </button>
+  </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite">
     <i class="fas fa-check-circle" aria-hidden="true"></i>
     <span id="toast-message">Song added to your list.</span>
-  </div>
-
-  <div class="modal fade" id="queueModal" tabindex="-1" aria-labelledby="queueModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title h5" id="queueModalLabel">Your song list</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p class="queue-hint">Your list stays on this phone. Share it by WhatsApp or email, or send it live. Sending live again replaces the list already sent.</p>
-          <div class="queue-toolbar">
-            <div class="dropdown queue-toolbar__btn">
-              <button class="btn btn-queue-action btn-queue-action--share dropdown-toggle" type="button" id="shareDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Share your list">
-                <i class="fas fa-share-nodes" aria-hidden="true"></i> Share list
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end w-100" aria-labelledby="shareDropdown">
-                <li><button type="button" class="dropdown-item" data-share="live"><i class="fas fa-tower-broadcast" aria-hidden="true"></i> Send live</button></li>
-                <li><button type="button" class="dropdown-item" data-share="whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</button></li>
-                <li><button type="button" class="dropdown-item" data-share="email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</button></li>
-              </ul>
-            </div>
-            <a class="btn btn-queue-action btn-queue-action--live queue-toolbar__btn" id="liveListsLink" href="host.html">
-              <i class="fas fa-list-check" aria-hidden="true"></i> Live lists
-            </a>
-            <button type="button" class="btn btn-queue-action btn-queue-action--clear queue-toolbar__btn" id="clearQueueBtn" aria-label="Clear entire song list">
-              <i class="fas fa-trash-can" aria-hidden="true"></i> Clear list
-            </button>
-          </div>
-          <div class="send-live" id="sendLivePanel" hidden>
-            <div class="basket-name">
-              <label for="basketName">Your name</label>
-              <input class="form-control basket-name__input" id="basketName" type="text" maxlength="40" autocomplete="name" placeholder="How should the list be labelled?" enterkeyhint="send">
-            </div>
-            <div class="send-live__actions">
-              <button type="button" class="btn btn-queue-action btn-queue-action--send" id="confirmSendBtn">
-                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send live
-              </button>
-              <button type="button" class="btn btn-queue-action btn-queue-action--clear" id="cancelSendBtn">Cancel</button>
-            </div>
-          </div>
-          <div id="queueTable" class="queue-list"></div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div class="page-loading" id="pageLoading" role="status" aria-live="polite">
@@ -152,11 +146,10 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="firebase-config.js?v=13"></script>
-  <script src="baskets.js?v=13"></script>
-  <script src="dialogs.js?v=13"></script>
-  <script src="songs.js?v=13"></script>
-  <script src="app-logic.js?v=13"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="firebase-config.js?v=14"></script>
+  <script src="baskets.js?v=14"></script>
+  <script src="dialogs.js?v=14"></script>
+  <script src="songs.js?v=14"></script>
+  <script src="app-logic.js?v=14"></script>
 </body>
 </html>

@@ -1,3 +1,24 @@
+function parseSongName(raw) {
+  const cleaned = String(raw || '')
+    .replace(/\.mp3$/i, '')
+    .trim();
+  const dashParts = cleaned.split(/\s+-\s+/);
+  if (dashParts.length >= 2) {
+    return {
+      title: dashParts.slice(1).join(' - ').trim(),
+      artist: dashParts[0].trim()
+    };
+  }
+  const spaced = cleaned.match(/^(.+?)\s{2,}(.+)$/);
+  if (spaced) {
+    return {
+      title: spaced[2].trim(),
+      artist: spaced[1].trim()
+    };
+  }
+  return { title: cleaned, artist: '' };
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   const listEl = document.getElementById('hostBaskets');
   const summaryEl = document.getElementById('hostSummary');
@@ -53,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (baskets.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'host-status';
-      empty.textContent = 'No lists yet. Guests send theirs from the song list.';
+      empty.textContent = 'No lists yet. Guests send theirs from My list.';
       listEl.appendChild(empty);
       return;
     }
@@ -78,14 +99,24 @@ document.addEventListener('DOMContentLoaded', function () {
         num.className = 'queue-number';
         num.textContent = song.number;
 
-        const nameEl = document.createElement('div');
-        nameEl.className = 'queue-name';
-        nameEl.textContent = song.name;
+        const parsed = parseSongName(song.name);
+        const copy = document.createElement('div');
+        copy.className = 'queue-copy';
+        const title = document.createElement('div');
+        title.className = 'queue-title';
+        title.textContent = parsed.title || song.name;
+        copy.appendChild(title);
+        if (parsed.artist) {
+          const artist = document.createElement('div');
+          artist.className = 'queue-artist';
+          artist.textContent = parsed.artist;
+          copy.appendChild(artist);
+        }
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-remove';
-        btn.setAttribute('aria-label', 'Remove ' + song.name + ' from ' + basket.displayName);
+        btn.setAttribute('aria-label', 'Remove ' + (parsed.title || song.name) + ' from ' + basket.displayName);
         btn.dataset.deviceId = basket.id;
         btn.dataset.index = String(index);
         btn.dataset.number = song.number;
@@ -95,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.appendChild(icon);
 
         card.appendChild(num);
-        card.appendChild(nameEl);
+        card.appendChild(copy);
         card.appendChild(btn);
         songs.appendChild(card);
       });
