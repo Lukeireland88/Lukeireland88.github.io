@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Browse and search songs from our karaoke machine.">
   <meta name="theme-color" content="#07061a">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('karaokeTheme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Karaoke">
@@ -20,7 +32,8 @@
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#7c3aed">
   <meta name="msapplication-TileColor" content="#07061a">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <script src="theme.js?v=25"></script>
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to song list</a>
@@ -34,6 +47,9 @@
           <p class="app-brand__tagline" id="headerTagline">Find your next song.</p>
         </div>
       </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to day mode">
+        <i class="fas fa-sun" aria-hidden="true"></i>
+      </button>
     </header>
 
     <section class="app-view" id="browseView" aria-labelledby="browseHeading">

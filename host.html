@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="See every karaoke list sent for tonight.">
   <meta name="theme-color" content="#07061a">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('karaokeTheme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <meta name="robots" content="noindex">
   <title>Live lists</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +24,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <script src="theme.js?v=25"></script>
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body class="host-page">
   <a class="skip-link" href="#host-baskets">Skip to lists</a>
@@ -26,6 +39,9 @@
           <p class="app-brand__tagline">Everyone who sent a list. Remove a song as it is sung, then reset when the night is over.</p>
         </div>
       </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to day mode">
+        <i class="fas fa-sun" aria-hidden="true"></i>
+      </button>
     </header>
 
     <main id="host-baskets" class="main-wrap host-wrap">

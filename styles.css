@@ -19,12 +19,94 @@
   --focus-ring: rgba(103, 232, 249, 0.35);
   --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.4);
+  --stuck-bg: rgba(7, 6, 26, 0.96);
+  --tab-bg: rgba(10, 8, 28, 0.82);
+  --copy-divider: rgba(255, 255, 255, 0.1);
+  --menu-hover: rgba(255, 255, 255, 0.06);
+  --btn-add-border: rgba(103, 232, 249, 0.7);
+  --btn-add-glow: rgba(103, 232, 249, 0.14);
+  --clear-hover-text: #fecdd3;
+  --dialog-backdrop: rgba(4, 3, 16, 0.7);
+  --remove-bg: rgba(255, 255, 255, 0.04);
+  --tab-press: rgba(255, 255, 255, 0.06);
+  --page-glow-1: rgba(168, 85, 247, 0.42);
+  --page-glow-2: rgba(56, 189, 248, 0.18);
+  --page-glow-3: rgba(59, 130, 246, 0.28);
+  --page-glow-4: rgba(124, 58, 237, 0.16);
+  --badge-text: #08202a;
+  --brand-icon-bg: linear-gradient(180deg, rgba(103, 232, 249, 0.18), rgba(139, 92, 246, 0.18));
+  --brand-icon-border: rgba(103, 232, 249, 0.28);
+  --brand-icon-glow: rgba(103, 232, 249, 0.12);
+  --chip-active-bg: rgba(139, 92, 246, 0.22);
+  --chip-press-bg: rgba(139, 92, 246, 0.28);
+  --added-bg: rgba(52, 211, 153, 0.12);
+  --added-bg-press: rgba(52, 211, 153, 0.2);
+  --added-border: rgba(52, 211, 153, 0.7);
+  --added-glow: rgba(52, 211, 153, 0.14);
+  --danger-soft: rgba(251, 113, 133, 0.12);
+  --danger-soft-strong: rgba(251, 113, 133, 0.14);
+  --danger-border: rgba(251, 113, 133, 0.35);
+  --danger-border-strong: rgba(251, 113, 133, 0.4);
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 24px;
   --tab-height: 76px;
   --font: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --app-max: 640px;
+}
+
+[data-theme="light"] {
+  --color-bg: #f3effc;
+  --color-bg-elevated: rgba(255, 255, 255, 0.86);
+  --color-surface: rgba(255, 255, 255, 0.9);
+  --color-surface-strong: #ffffff;
+  --color-border: rgba(76, 58, 122, 0.12);
+  --color-border-strong: rgba(109, 40, 217, 0.28);
+  --color-text: #1c1633;
+  --color-text-muted: #5f5878;
+  --color-accent: #0f766e;
+  --color-accent-strong: #0d9488;
+  --color-accent-soft: rgba(15, 118, 110, 0.12);
+  --color-success: #047857;
+  --color-danger: #be123c;
+  --color-placeholder: #7a7394;
+  --toolbar-bg: rgba(243, 239, 252, 0.82);
+  --focus-ring: rgba(15, 118, 110, 0.28);
+  --shadow-sm: 0 8px 20px rgba(76, 58, 122, 0.08);
+  --shadow-md: 0 16px 36px rgba(76, 58, 122, 0.12);
+  --stuck-bg: rgba(243, 239, 252, 0.96);
+  --tab-bg: rgba(255, 255, 255, 0.92);
+  --copy-divider: rgba(76, 58, 122, 0.12);
+  --menu-hover: rgba(109, 40, 217, 0.08);
+  --btn-add-border: rgba(15, 118, 110, 0.55);
+  --btn-add-glow: rgba(15, 118, 110, 0.14);
+  --clear-hover-text: #9f1239;
+  --dialog-backdrop: rgba(28, 22, 51, 0.4);
+  --remove-bg: rgba(28, 22, 51, 0.04);
+  --tab-press: rgba(109, 40, 217, 0.08);
+  --page-glow-1: rgba(168, 85, 247, 0.16);
+  --page-glow-2: rgba(56, 189, 248, 0.12);
+  --page-glow-3: rgba(59, 130, 246, 0.12);
+  --page-glow-4: rgba(124, 58, 237, 0.1);
+  --badge-text: #ffffff;
+  --brand-icon-bg: linear-gradient(180deg, rgba(15, 118, 110, 0.12), rgba(109, 40, 217, 0.12));
+  --brand-icon-border: rgba(15, 118, 110, 0.28);
+  --brand-icon-glow: rgba(15, 118, 110, 0.1);
+  --chip-active-bg: rgba(109, 40, 217, 0.12);
+  --chip-press-bg: rgba(109, 40, 217, 0.18);
+  --added-bg: rgba(4, 120, 87, 0.1);
+  --added-bg-press: rgba(4, 120, 87, 0.16);
+  --added-border: rgba(4, 120, 87, 0.55);
+  --added-glow: rgba(4, 120, 87, 0.14);
+  --danger-soft: rgba(190, 18, 60, 0.1);
+  --danger-soft-strong: rgba(190, 18, 60, 0.14);
+  --danger-border: rgba(190, 18, 60, 0.32);
+  --danger-border-strong: rgba(190, 18, 60, 0.4);
+  color-scheme: light;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -62,10 +144,10 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   background-image:
-    radial-gradient(900px 520px at 110% -8%, rgba(168, 85, 247, 0.42), transparent 58%),
-    radial-gradient(720px 480px at -18% 18%, rgba(56, 189, 248, 0.18), transparent 55%),
-    radial-gradient(640px 420px at 88% 108%, rgba(59, 130, 246, 0.28), transparent 58%),
-    radial-gradient(480px 280px at 20% 80%, rgba(124, 58, 237, 0.16), transparent 60%);
+    radial-gradient(900px 520px at 110% -8%, var(--page-glow-1), transparent 58%),
+    radial-gradient(720px 480px at -18% 18%, var(--page-glow-2), transparent 55%),
+    radial-gradient(640px 420px at 88% 108%, var(--page-glow-3), transparent 58%),
+    radial-gradient(480px 280px at 20% 80%, var(--page-glow-4), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -80,6 +162,7 @@ button,
 .tab-bar__btn,
 .desktop-nav__btn,
 .back-to-top,
+.theme-toggle,
 .menu-panel__action {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -99,6 +182,7 @@ button:active,
 .tab-bar__btn:active,
 .desktop-nav__btn:active,
 .back-to-top:active,
+.theme-toggle:active,
 .menu-panel__action:active {
   transform: scale(0.94);
 }
@@ -109,6 +193,7 @@ button:focus:not(:focus-visible),
 .tab-bar__btn:focus:not(:focus-visible),
 .desktop-nav__btn:focus:not(:focus-visible),
 .back-to-top:focus:not(:focus-visible),
+.theme-toggle:focus:not(:focus-visible),
 .menu-panel__action:focus:not(:focus-visible) {
   outline: none;
 }
@@ -140,7 +225,7 @@ button:focus:not(:focus-visible),
 
 .app-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.35rem 0.15rem 1rem;
@@ -179,7 +264,7 @@ button:focus:not(:focus-visible),
   padding: 0 0.28rem;
   border-radius: 999px;
   background: var(--color-accent);
-  color: #08202a;
+  color: var(--badge-text);
   font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.15rem;
@@ -198,12 +283,36 @@ button:focus:not(:focus-visible),
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(103, 232, 249, 0.18), rgba(139, 92, 246, 0.18));
-  border: 1px solid rgba(103, 232, 249, 0.28);
+  background: var(--brand-icon-bg);
+  border: 1px solid var(--brand-icon-border);
   color: var(--color-accent);
   font-size: 1.1rem;
   flex-shrink: 0;
-  box-shadow: 0 0 24px rgba(103, 232, 249, 0.12);
+  box-shadow: 0 0 24px var(--brand-icon-glow);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-border-strong);
+  background: var(--menu-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .app-brand__title {
@@ -244,7 +353,7 @@ button:focus:not(:focus-visible),
   z-index: -1;
   width: 100vw;
   transform: translateX(-50%);
-  background: rgba(7, 6, 26, 0.96);
+  background: var(--stuck-bg);
   pointer-events: none;
 }
 
@@ -325,11 +434,11 @@ button:focus:not(:focus-visible),
 
 .chip-btn[aria-expanded="true"] {
   border-color: var(--color-border-strong);
-  background: rgba(139, 92, 246, 0.22);
+  background: var(--chip-active-bg);
 }
 
 .chip-btn:active {
-  background: rgba(139, 92, 246, 0.28);
+  background: var(--chip-press-bg);
   border-color: var(--color-border-strong);
 }
 
@@ -338,6 +447,7 @@ button:focus:not(:focus-visible),
 .btn-add:focus-visible,
 .btn-remove:focus-visible,
 .btn-queue-action:focus-visible,
+.theme-toggle:focus-visible,
 .menu-panel__action:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
@@ -386,7 +496,7 @@ button:focus:not(:focus-visible),
 .menu-panel__row:hover,
 .menu-panel__action:hover,
 .menu-panel__row:focus-within {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--menu-hover);
 }
 
 .menu-panel__row input {
@@ -455,7 +565,7 @@ button:focus:not(:focus-visible),
 .queue-copy {
   min-width: 0;
   padding-left: 0.75rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid var(--copy-divider);
 }
 
 .song-title,
@@ -489,7 +599,7 @@ button:focus:not(:focus-visible),
 }
 
 .btn-add {
-  border: 1.5px solid rgba(103, 232, 249, 0.7);
+  border: 1.5px solid var(--btn-add-border);
   background: transparent;
   color: var(--color-accent);
 }
@@ -500,18 +610,18 @@ button:focus:not(:focus-visible),
 }
 
 .btn-add:active {
-  box-shadow: 0 0 0 6px rgba(103, 232, 249, 0.14);
+  box-shadow: 0 0 0 6px var(--btn-add-glow);
 }
 
 .btn-add.is-added:active {
-  background: rgba(52, 211, 153, 0.2);
-  box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.14);
+  background: var(--added-bg-press);
+  box-shadow: 0 0 0 6px var(--added-glow);
 }
 
 .btn-add.is-added {
-  border-color: rgba(52, 211, 153, 0.7);
+  border-color: var(--added-border);
   color: var(--color-success);
-  background: rgba(52, 211, 153, 0.12);
+  background: var(--added-bg);
 }
 
 .btn-add.added {
@@ -526,14 +636,14 @@ button:focus:not(:focus-visible),
 
 .btn-remove {
   border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--remove-bg);
   color: var(--color-text-muted);
 }
 
 .btn-remove:hover,
 .btn-remove:active {
-  background: rgba(251, 113, 133, 0.14);
-  border-color: rgba(251, 113, 133, 0.4);
+  background: var(--danger-soft-strong);
+  border-color: var(--danger-border-strong);
   color: var(--color-danger);
 }
 
@@ -617,9 +727,9 @@ button:focus:not(:focus-visible),
 }
 
 .btn-queue-action--clear:hover {
-  background: rgba(251, 113, 133, 0.12);
-  border-color: rgba(251, 113, 133, 0.35);
-  color: #fecdd3;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--clear-hover-text);
 }
 
 .btn-queue-action--danger {
@@ -698,7 +808,7 @@ button:focus:not(:focus-visible),
   gap: 0.4rem;
   width: 100%;
   padding: 0.55rem max(0.85rem, calc((100% - var(--app-max)) / 2 + 0.85rem)) calc(0.55rem + env(safe-area-inset-bottom));
-  background: rgba(10, 8, 28, 0.82);
+  background: var(--tab-bg);
   border-top: 1px solid var(--color-border);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -726,8 +836,8 @@ button:focus:not(:focus-visible),
 }
 
 .tab-bar__btn:active {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  background: var(--tab-press);
+  color: var(--color-text);
 }
 
 .tab-bar__btn.is-active {
@@ -750,7 +860,7 @@ button:focus:not(:focus-visible),
   padding: 0 0.28rem;
   border-radius: 999px;
   background: var(--color-accent);
-  color: #08202a;
+  color: var(--badge-text);
   font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.15rem;
@@ -827,7 +937,7 @@ button:focus:not(:focus-visible),
 .site-dialog__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(4, 3, 16, 0.7);
+  background: var(--dialog-backdrop);
 }
 
 .site-dialog__panel {
@@ -1001,9 +1111,13 @@ button:focus:not(:focus-visible),
     padding: 1.5rem 1.75rem 2.25rem;
   }
 
-  .app-brand__icon {
+  .app-brand__icon,
+  .theme-toggle {
     width: 48px;
     height: 48px;
+  }
+
+  .app-brand__icon {
     font-size: 1.2rem;
   }
 
