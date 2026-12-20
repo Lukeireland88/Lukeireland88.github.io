@@ -59,6 +59,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const tabList = document.getElementById('tabList');
   const deskBrowse = document.getElementById('deskBrowse');
   const deskList = document.getElementById('deskList');
+  const deskBrowseList = document.getElementById('deskBrowseList');
+  const deskListList = document.getElementById('deskListList');
   const headerTagline = document.getElementById('headerTagline');
   const batchSize = 1000;
   let currentIndex = 0;
@@ -97,12 +99,16 @@ document.addEventListener('DOMContentLoaded', function () {
     tabList.classList.toggle('is-active', showList);
     tabBrowse.toggleAttribute('aria-current', !showList);
     tabList.toggleAttribute('aria-current', showList);
-    if (deskBrowse && deskList) {
-      deskBrowse.classList.toggle('is-active', !showList);
-      deskList.classList.toggle('is-active', showList);
-      deskBrowse.toggleAttribute('aria-current', !showList);
-      deskList.toggleAttribute('aria-current', showList);
-    }
+    [
+      [deskBrowse, deskList],
+      [deskBrowseList, deskListList]
+    ].forEach(([browseBtn, listBtn]) => {
+      if (!browseBtn || !listBtn) return;
+      browseBtn.classList.toggle('is-active', !showList);
+      listBtn.classList.toggle('is-active', showList);
+      browseBtn.toggleAttribute('aria-current', !showList);
+      listBtn.toggleAttribute('aria-current', showList);
+    });
     if (headerTagline) {
       headerTagline.textContent = 'Find your next song.';
     }
@@ -336,6 +342,8 @@ document.addEventListener('DOMContentLoaded', function () {
   tabList.addEventListener('click', () => setView('list'));
   if (deskBrowse) deskBrowse.addEventListener('click', () => setView('browse'));
   if (deskList) deskList.addEventListener('click', () => setView('list'));
+  if (deskBrowseList) deskBrowseList.addEventListener('click', () => setView('browse'));
+  if (deskListList) deskListList.addEventListener('click', () => setView('list'));
 
   const sendLivePanel = document.getElementById('sendLivePanel');
   const basketNameInput = document.getElementById('basketName');
@@ -448,9 +456,11 @@ document.addEventListener('DOMContentLoaded', function () {
   if (pageLoading) pageLoading.hidden = true;
 
   const toolbar = document.querySelector('.toolbar');
+  const listToolbar = document.querySelector('.list-toolbar');
   function updateToolbarStuck() {
-    if (!toolbar) return;
-    toolbar.classList.toggle('is-stuck', window.scrollY > 8 && !browseView.hidden);
+    const stuck = window.scrollY > 8;
+    if (toolbar) toolbar.classList.toggle('is-stuck', stuck && !browseView.hidden);
+    if (listToolbar) listToolbar.classList.toggle('is-stuck', stuck && !listView.hidden);
   }
   updateToolbarStuck();
   window.addEventListener('scroll', () => {
@@ -523,7 +533,7 @@ function showToast(message, type = 'success') {
 }
 
 function updateListBadge() {
-  ['listBadge', 'listBadgeDesk'].forEach((id) => {
+  ['listBadge', 'listBadgeDesk', 'listBadgeDeskList'].forEach((id) => {
     const badge = document.getElementById(id);
     if (!badge) return;
     if (queue.length === 0) {

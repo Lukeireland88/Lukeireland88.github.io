@@ -107,7 +107,8 @@ input {
   padding: 0.35rem 0.15rem 1rem;
 }
 
-.desktop-nav {
+.desktop-nav,
+.list-toolbar {
   display: none;
 }
 
@@ -194,7 +195,8 @@ input {
   background: transparent;
 }
 
-.toolbar.is-stuck::before {
+.toolbar.is-stuck::before,
+.list-toolbar.is-stuck::before {
   content: "";
   position: absolute;
   top: 0;
@@ -920,20 +922,34 @@ input {
 
   .toolbar {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     gap: 0.75rem;
     margin-bottom: 0.6rem;
     padding-bottom: 0.7rem;
   }
 
   .search-bar {
-    flex: 1 1 auto;
-    min-width: 0;
+    width: 100%;
   }
 
   .filter-row {
     margin-top: 0;
-    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .list-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0 -0.15rem 0.85rem;
+    padding: 0.35rem 0.15rem 0.75rem;
+  }
+
+  .list-toolbar.is-stuck {
+    padding-top: calc(0.55rem + env(safe-area-inset-top));
   }
 
   .song-grid {
