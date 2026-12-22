@@ -32,8 +32,8 @@
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#7c3aed">
   <meta name="msapplication-TileColor" content="#07061a">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <script src="theme.js?v=25"></script>
-  <link rel="stylesheet" href="styles.css?v=27">
+  <script src="theme.js?v=26"></script>
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to song list</a>
@@ -47,9 +47,6 @@
           <p class="app-brand__tagline" id="headerTagline">Find your next song.</p>
         </div>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to day mode">
-        <i class="fas fa-sun" aria-hidden="true"></i>
-      </button>
     </header>
 
     <section class="app-view" id="browseView" aria-labelledby="browseHeading">
@@ -85,14 +82,18 @@
             </div>
           </div>
           <nav class="desktop-nav" aria-label="Songbook">
-            <button type="button" class="desktop-nav__btn is-active" id="deskBrowse" aria-current="page">
+            <button type="button" class="desktop-nav__btn is-active" data-nav="browse" aria-current="page">
               <i class="fas fa-list" aria-hidden="true"></i>
               Browse
             </button>
-            <button type="button" class="desktop-nav__btn" id="deskList">
+            <button type="button" class="desktop-nav__btn" data-nav="list">
               <i class="far fa-star" aria-hidden="true"></i>
               My list
-              <span class="desktop-nav__badge" id="listBadgeDesk" hidden>0</span>
+              <span class="desktop-nav__badge js-list-badge" hidden>0</span>
+            </button>
+            <button type="button" class="desktop-nav__btn" data-nav="settings">
+              <i class="fas fa-gear" aria-hidden="true"></i>
+              Settings
             </button>
           </nav>
         </div>
@@ -108,14 +109,18 @@
     <section class="app-view" id="listView" hidden aria-labelledby="listHeading">
       <div class="list-toolbar">
         <nav class="desktop-nav" aria-label="Songbook">
-          <button type="button" class="desktop-nav__btn" id="deskBrowseList">
+          <button type="button" class="desktop-nav__btn" data-nav="browse">
             <i class="fas fa-list" aria-hidden="true"></i>
             Browse
           </button>
-          <button type="button" class="desktop-nav__btn is-active" id="deskListList" aria-current="page">
+          <button type="button" class="desktop-nav__btn is-active" data-nav="list" aria-current="page">
             <i class="far fa-star" aria-hidden="true"></i>
             My list
-            <span class="desktop-nav__badge" id="listBadgeDeskList" hidden>0</span>
+            <span class="desktop-nav__badge js-list-badge" hidden>0</span>
+          </button>
+          <button type="button" class="desktop-nav__btn" data-nav="settings">
+            <i class="fas fa-gear" aria-hidden="true"></i>
+            Settings
           </button>
         </nav>
       </div>
@@ -133,9 +138,6 @@
               <button type="button" class="menu-panel__action" data-share="email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</button>
             </div>
           </div>
-          <a class="btn-queue-action btn-queue-action--live queue-toolbar__btn" id="liveListsLink" href="host.html">
-            <i class="fas fa-list-check" aria-hidden="true"></i> Live lists
-          </a>
           <button type="button" class="btn-queue-action btn-queue-action--clear queue-toolbar__btn" id="clearQueueBtn" aria-label="Clear entire song list">
             <i class="fas fa-trash-can" aria-hidden="true"></i> Clear
           </button>
@@ -155,17 +157,98 @@
         <div id="queueTable" class="queue-list"></div>
       </main>
     </section>
+
+    <section class="app-view" id="settingsView" hidden aria-labelledby="settingsHeading">
+      <div class="list-toolbar">
+        <nav class="desktop-nav" aria-label="Songbook">
+          <button type="button" class="desktop-nav__btn" data-nav="browse">
+            <i class="fas fa-list" aria-hidden="true"></i>
+            Browse
+          </button>
+          <button type="button" class="desktop-nav__btn" data-nav="list">
+            <i class="far fa-star" aria-hidden="true"></i>
+            My list
+            <span class="desktop-nav__badge js-list-badge" hidden>0</span>
+          </button>
+          <button type="button" class="desktop-nav__btn is-active" data-nav="settings" aria-current="page">
+            <i class="fas fa-gear" aria-hidden="true"></i>
+            Settings
+          </button>
+        </nav>
+      </div>
+      <main class="main-wrap list-wrap">
+        <h2 class="section-heading section-heading--lg" id="settingsHeading">Settings</h2>
+        <p class="queue-hint">Your name, appearance, the host view, and the songbook formatter.</p>
+        <div class="settings-stack">
+          <section aria-labelledby="nameHeading">
+            <h3 class="settings-group__title" id="nameHeading">Your name</h3>
+            <div class="settings-card">
+              <div class="settings-name">
+                <label class="settings-row__title" for="displayNameInput">Name on live lists</label>
+                <p class="settings-row__hint">Filled in when you send your list live. You can still change it then.</p>
+                <input class="basket-name__input" id="displayNameInput" type="text" maxlength="40" autocomplete="name" placeholder="How should the list be labelled?" enterkeyhint="done">
+              </div>
+            </div>
+          </section>
+          <section aria-labelledby="appearanceHeading">
+            <h3 class="settings-group__title" id="appearanceHeading">Appearance</h3>
+            <div class="settings-card">
+              <div class="settings-row">
+                <span class="settings-link__icon" aria-hidden="true"><i class="fas fa-circle-half-stroke"></i></span>
+                <div class="settings-row__copy">
+                  <p class="settings-row__title">Day / night</p>
+                  <p class="settings-row__hint" id="themeStatus">Night mode is on.</p>
+                </div>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to day mode">
+                  <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section aria-labelledby="hostHeading">
+            <h3 class="settings-group__title" id="hostHeading">Host</h3>
+            <div class="settings-card">
+              <a class="settings-link" id="liveListsLink" href="host.html">
+                <span class="settings-link__icon" aria-hidden="true"><i class="fas fa-list-check"></i></span>
+                <span class="settings-link__copy">
+                  <span class="settings-link__title">Live lists</span>
+                  <span class="settings-link__hint">Tonight’s lists. A host PIN is required.</span>
+                </span>
+                <i class="fas fa-chevron-right settings-link__chevron" aria-hidden="true"></i>
+              </a>
+            </div>
+          </section>
+          <section aria-labelledby="toolsHeading">
+            <h3 class="settings-group__title" id="toolsHeading">Tools</h3>
+            <div class="settings-card">
+              <a class="settings-link" href="format/">
+                <span class="settings-link__icon" aria-hidden="true"><i class="fas fa-file-lines"></i></span>
+                <span class="settings-link__copy">
+                  <span class="settings-link__title">Songbook formatter</span>
+                  <span class="settings-link__hint">Turn a karaoke TXT file into songbook entries.</span>
+                </span>
+                <i class="fas fa-chevron-right settings-link__chevron" aria-hidden="true"></i>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
   </div>
 
   <nav class="tab-bar" aria-label="Songbook">
-    <button type="button" class="tab-bar__btn is-active" id="tabBrowse" aria-current="page">
+    <button type="button" class="tab-bar__btn is-active" data-nav="browse" aria-current="page">
       <i class="fas fa-list" aria-hidden="true"></i>
       <span>Browse</span>
     </button>
-    <button type="button" class="tab-bar__btn" id="tabList">
+    <button type="button" class="tab-bar__btn" data-nav="list">
       <i class="far fa-star" aria-hidden="true"></i>
       <span>My list</span>
-      <span class="tab-bar__badge" id="listBadge" hidden>0</span>
+      <span class="tab-bar__badge js-list-badge" hidden>0</span>
+    </button>
+    <button type="button" class="tab-bar__btn" data-nav="settings">
+      <i class="fas fa-gear" aria-hidden="true"></i>
+      <span>Settings</span>
     </button>
   </nav>
 
@@ -191,6 +274,6 @@
   <script src="baskets.js?v=14"></script>
   <script src="dialogs.js?v=14"></script>
   <script src="songs.js?v=14"></script>
-  <script src="app-logic.js?v=24"></script>
+  <script src="app-logic.js?v=26"></script>
 </body>
 </html>

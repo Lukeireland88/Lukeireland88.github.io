@@ -55,12 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const shareMenu = document.getElementById('shareMenu');
   const browseView = document.getElementById('browseView');
   const listView = document.getElementById('listView');
-  const tabBrowse = document.getElementById('tabBrowse');
-  const tabList = document.getElementById('tabList');
-  const deskBrowse = document.getElementById('deskBrowse');
-  const deskList = document.getElementById('deskList');
-  const deskBrowseList = document.getElementById('deskBrowseList');
-  const deskListList = document.getElementById('deskListList');
+  const settingsView = document.getElementById('settingsView');
   const headerTagline = document.getElementById('headerTagline');
   const batchSize = 1000;
   let currentIndex = 0;
@@ -91,32 +86,33 @@ document.addEventListener('DOMContentLoaded', function () {
     button.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
+  function viewFromHash() {
+    if (location.hash === '#list') return 'list';
+    if (location.hash === '#settings') return 'settings';
+    return 'browse';
+  }
+
   function setView(view) {
-    const showList = view === 'list';
-    browseView.hidden = showList;
-    listView.hidden = !showList;
-    tabBrowse.classList.toggle('is-active', !showList);
-    tabList.classList.toggle('is-active', showList);
-    tabBrowse.toggleAttribute('aria-current', !showList);
-    tabList.toggleAttribute('aria-current', showList);
-    [
-      [deskBrowse, deskList],
-      [deskBrowseList, deskListList]
-    ].forEach(([browseBtn, listBtn]) => {
-      if (!browseBtn || !listBtn) return;
-      browseBtn.classList.toggle('is-active', !showList);
-      listBtn.classList.toggle('is-active', showList);
-      browseBtn.toggleAttribute('aria-current', !showList);
-      listBtn.toggleAttribute('aria-current', showList);
+    const next = view === 'list' || view === 'settings' ? view : 'browse';
+    browseView.hidden = next !== 'browse';
+    listView.hidden = next !== 'list';
+    if (settingsView) settingsView.hidden = next !== 'settings';
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      const on = btn.getAttribute('data-nav') === next;
+      btn.classList.toggle('is-active', on);
+      if (on) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
     });
     if (headerTagline) {
-      headerTagline.textContent = 'Find your next song.';
+      headerTagline.textContent = next === 'settings'
+        ? 'Your name, appearance, and tools.'
+        : 'Find your next song.';
     }
     closeMenus();
     hideSendLive();
     window.scrollTo(0, 0);
     updateBackToTop();
-    const nextHash = showList ? '#list' : '#browse';
+    const nextHash = '#' + next;
     if (location.hash !== nextHash) {
       history.replaceState(null, '', nextHash);
     }
@@ -352,17 +348,23 @@ document.addEventListener('DOMContentLoaded', function () {
     if (event.key === 'Escape') closeMenus();
   });
 
-  tabBrowse.addEventListener('click', () => setView('browse'));
-  tabList.addEventListener('click', () => setView('list'));
-  if (deskBrowse) deskBrowse.addEventListener('click', () => setView('browse'));
-  if (deskList) deskList.addEventListener('click', () => setView('list'));
-  if (deskBrowseList) deskBrowseList.addEventListener('click', () => setView('browse'));
-  if (deskListList) deskListList.addEventListener('click', () => setView('list'));
+  document.querySelectorAll('[data-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => setView(btn.getAttribute('data-nav')));
+  });
 
   const sendLivePanel = document.getElementById('sendLivePanel');
   const basketNameInput = document.getElementById('basketName');
+  const displayNameInput = document.getElementById('displayNameInput');
   const confirmSendBtn = document.getElementById('confirmSendBtn');
   const cancelSendBtn = document.getElementById('cancelSendBtn');
+
+  function syncDisplayName(source) {
+    const value = source ? source.value : readDisplayName();
+    if (source) saveDisplayName(value);
+    [displayNameInput, basketNameInput].forEach((input) => {
+      if (input && input !== source && input.value !== value) input.value = value;
+    });
+  }
 
   function hideSendLive() {
     if (sendLivePanel) sendLivePanel.hidden = true;
@@ -378,7 +380,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     if (!sendLivePanel || !basketNameInput) return;
-    basketNameInput.value = readDisplayName();
+    syncDisplayName(null);
     sendLivePanel.hidden = false;
     window.setTimeout(() => basketNameInput.focus(), 0);
   }
@@ -411,9 +413,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  if (displayNameInput) {
+    displayNameInput.value = readDisplayName();
+    displayNameInput.addEventListener('input', () => syncDisplayName(displayNameInput));
+  }
   if (basketNameInput) {
     basketNameInput.addEventListener('input', () => {
-      saveDisplayName(basketNameInput.value);
+      syncDisplayName(basketNameInput);
     });
     basketNameInput.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') {
@@ -477,17 +483,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   renderQueue();
   searchSongs();
-  setView(location.hash === '#list' ? 'list' : 'browse');
+  setView(viewFromHash());
 
   const pageLoading = document.getElementById('pageLoading');
   if (pageLoading) pageLoading.hidden = true;
 
-  const toolbar = document.querySelector('.toolbar');
-  const listToolbar = document.querySelector('.list-toolbar');
   function updateToolbarStuck() {
     const stuck = window.scrollY > 8;
-    if (toolbar) toolbar.classList.toggle('is-stuck', stuck && !browseView.hidden);
-    if (listToolbar) listToolbar.classList.toggle('is-stuck', stuck && !listView.hidden);
+    document.querySelectorAll('.toolbar, .list-toolbar').forEach((bar) => {
+      const view = bar.closest('.app-view');
+      bar.classList.toggle('is-stuck', stuck && !!view && !view.hidden);
+    });
   }
   updateToolbarStuck();
   window.addEventListener('scroll', () => {
@@ -496,7 +502,7 @@ document.addEventListener('DOMContentLoaded', function () {
     loadMoreSongs();
   }, { passive: true });
   window.addEventListener('hashchange', () => {
-    setView(location.hash === '#list' ? 'list' : 'browse');
+    setView(viewFromHash());
   });
 
   const backToTop = document.getElementById('backToTop');
@@ -567,9 +573,7 @@ function showToast(message, type = 'success') {
 }
 
 function updateListBadge() {
-  ['listBadge', 'listBadgeDesk', 'listBadgeDeskList'].forEach((id) => {
-    const badge = document.getElementById(id);
-    if (!badge) return;
+  document.querySelectorAll('.js-list-badge').forEach((badge) => {
     if (queue.length === 0) {
       badge.hidden = true;
       badge.textContent = '0';

@@ -20,9 +20,11 @@
   }
 
   function updateToggle() {
+    const light = currentTheme() === 'light';
+    const status = document.getElementById('themeStatus');
+    if (status) status.textContent = light ? 'Day mode is on.' : 'Night mode is on.';
     const btn = document.getElementById('themeToggle');
     if (!btn) return;
-    const light = currentTheme() === 'light';
     btn.setAttribute('aria-pressed', light ? 'true' : 'false');
     btn.setAttribute('aria-label', light ? 'Switch to night mode' : 'Switch to day mode');
     const icon = btn.querySelector('i');

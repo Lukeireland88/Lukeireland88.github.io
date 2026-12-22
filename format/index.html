@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Reformat a karaoke TXT file for the songbook.">
+  <meta name="theme-color" content="#07061a">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('karaokeTheme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <title>Songbook formatter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script src="../theme.js?v=26"></script>
+  <link rel="stylesheet" href="../styles.css?v=29">
+</head>
+<body class="format-page">
+  <a class="skip-link" href="#formatMain">Skip to formatter</a>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-brand">
+        <span class="app-brand__icon" aria-hidden="true"><i class="fas fa-file-lines"></i></span>
+        <div class="app-brand__text">
+          <h1 class="app-brand__title">Songbook formatter</h1>
+          <p class="app-brand__tagline">Turn a karaoke TXT file into songbook entries.</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="formatMain" class="main-wrap format-wrap">
+      <a class="btn-queue-action btn-queue-action--live format-back" href="../#settings">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to settings
+      </a>
+
+      <section class="format-card" aria-labelledby="formatHeading">
+        <h2 class="section-heading section-heading--lg" id="formatHeading">Upload a TXT file</h2>
+        <p class="queue-hint">Each line should start with a four-digit number, a dot, then the song name. For example <span class="format-example">0001.Artist - Song.mp3</span>.</p>
+
+        <label class="file-picker" for="fileInput">
+          <span class="file-picker__icon" aria-hidden="true"><i class="fas fa-file-arrow-up"></i></span>
+          <span class="file-picker__title" id="fileLabel">Choose a TXT file</span>
+          <span class="file-picker__hint" id="fileHint">Choose a file, then convert.</span>
+        </label>
+        <input class="visually-hidden" type="file" id="fileInput" accept=".txt,text/plain">
+
+        <button type="button" class="btn-queue-action btn-queue-action--send" id="convertBtn">
+          <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Convert
+        </button>
+        <a id="downloadLink" class="btn-queue-action btn-queue-action--download" hidden>
+          <i class="fas fa-download" aria-hidden="true"></i> Download reformatted file
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <div class="site-dialog" id="notice" hidden>
+    <div class="site-dialog__backdrop"></div>
+    <div class="site-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="noticeMessage">
+      <p class="site-dialog__message" id="noticeMessage"></p>
+      <div class="site-dialog__actions">
+        <button type="button" class="btn-queue-action btn-queue-action--send" id="noticeOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const fileHint = document.getElementById('fileHint');
+    const downloadLink = document.getElementById('downloadLink');
+
+    function showNotice(message) {
+      const notice = document.getElementById('notice');
+      document.getElementById('noticeMessage').textContent = message;
+      notice.hidden = false;
+      document.getElementById('noticeOk').focus();
+    }
+
+    document.getElementById('noticeOk').addEventListener('click', () => {
+      document.getElementById('notice').hidden = true;
+    });
+
+    document.querySelector('#notice .site-dialog__backdrop').addEventListener('click', () => {
+      document.getElementById('notice').hidden = true;
+    });
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      fileLabel.textContent = file ? file.name : 'Choose a TXT file';
+      fileHint.textContent = file ? 'Ready to convert.' : 'Choose a file, then convert.';
+      downloadLink.hidden = true;
+      downloadLink.removeAttribute('href');
+    });
+
+    document.getElementById('convertBtn').addEventListener('click', () => {
+      const file = fileInput.files[0];
+
+      if (!file) {
+        showNotice('Please upload a file first.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const text = event.target.result;
+        const lines = text.split('\n');
+        const formattedLines = [];
+
+        lines.forEach((line) => {
+          line = line.trim();
+          if (line) {
+            const match = line.match(/^(\d{4})\.(.+)$/);
+            if (match) {
+              const number = match[1];
+              const name = match[2].replace(/"/g, '\\"');
+              formattedLines.push(`{number:'${number}',name:"${name}"},`);
+            }
+          }
+        });
+
+        if (formattedLines.length === 0) {
+          showNotice('No valid lines found in the file.');
+          return;
+        }
+
+        const output = formattedLines.join('\n');
+        const blob = new Blob([output], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+
+        if (downloadLink.href && downloadLink.href.startsWith('blob:')) {
+          URL.revokeObjectURL(downloadLink.href);
+        }
+        downloadLink.href = url;
+        downloadLink.download = 'formatted_karaoke.txt';
+        downloadLink.hidden = false;
+      };
+
+      reader.readAsText(file);
+    });
+  </script>
+</body>
+</html>
