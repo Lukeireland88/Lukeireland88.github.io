@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1714">
+  <meta name="description" content="Darts scorer for 501, Around the Clock, Killer and more. Type, speak or tap the board.">
+  <title>Oche · Darts Scorer</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div class="brand-text">
+        <span class="brand-name">Oche</span>
+        <span class="brand-sub" id="match-sub">Darts scorer</span>
+      </div>
+    </div>
+    <nav class="top-actions" id="game-actions" hidden>
+      <button class="btn ghost" data-action="stats" aria-label="Stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Stats</span></button>
+      <button class="btn ghost" data-action="rules" aria-label="Rules"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4M12 17h.01"/></svg><span>Rules</span></button>
+      <button class="btn ghost" data-action="menu" aria-label="New game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New game</span></button>
+    </nav>
+  </header>
+
+  <main id="setup" class="setup" hidden></main>
+
+  <main id="game" class="game" hidden>
+    <section class="scoreboard" id="scoreboard" aria-label="Scoreboard"></section>
+
+    <section class="guide" id="guide" aria-live="polite"></section>
+
+    <section class="controls">
+      <div class="visit">
+        <ol class="slots" id="slots" aria-label="Darts this visit"></ol>
+        <button class="btn" data-action="miss" id="btn-miss">Miss</button>
+        <button class="btn" data-action="skip" id="btn-skip" title="End this turn">Next</button>
+        <button class="btn" data-action="undo" id="btn-undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="hide-xs">Undo</span></button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="How to enter scores">
+        <button role="tab" data-mode="board" class="tab-board"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg>Board</button>
+        <button role="tab" data-mode="type"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>Type</button>
+        <button role="tab" data-mode="voice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Voice</button>
+      </div>
+    </section>
+
+    <section class="board-wrap" id="board-wrap"></section>
+
+    <section id="marks" hidden></section>
+
+    <section class="entry" id="entry">
+      <div class="panel" id="panel-type">
+        <div class="seg small" id="type-kind" role="group" aria-label="Entry style">
+          <button data-kind="total">Visit total</button>
+          <button data-kind="darts">Per dart</button>
+        </div>
+        <form class="entry-form" id="entry-form" autocomplete="off">
+          <label class="sr-only" for="entry-input">Score</label>
+          <input id="entry-input" type="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40">
+          <button class="btn primary" type="submit">Enter</button>
+        </form>
+        <p class="entry-error" id="entry-error" role="alert"></p>
+        <div id="keypad"></div>
+      </div>
+      <div class="panel voice" id="panel-voice"></div>
+    </section>
+
+    <section class="extra" id="extra"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal"></dialog>
+  <noscript><p class="noscript">The darts scorer needs JavaScript turned on.</p></noscript>
+</body>
+</html>
